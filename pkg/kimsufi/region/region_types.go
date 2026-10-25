@@ -5,6 +5,7 @@ package region
 var AllowedRegions = Regions{
 	{
 		DisplayName: "Europe",
+		Icon:        "🇪🇺",
 		Region:      "europe",
 		Endpoint:    "ovh-eu",
 		Countries: []Country{
@@ -72,6 +73,7 @@ var AllowedRegions = Regions{
 	},
 	{
 		DisplayName: "Other",
+		Icon:        "🌐",
 		Region:      "canada",
 		Endpoint:    "ovh-ca",
 		Countries: []Country{
@@ -107,6 +109,7 @@ var AllowedRegions = Regions{
 	},
 	{
 		DisplayName: "US",
+		Icon:        "🇺🇸",
 		Region:      "united-states",
 		Endpoint:    "ovh-us",
 		Countries: []Country{
@@ -122,6 +125,7 @@ type Regions []Region
 
 type Region struct {
 	DisplayName string
+	Icon        string
 	Region      string
 	Endpoint    string
 	Countries   []Country
