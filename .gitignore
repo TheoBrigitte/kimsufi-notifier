@@ -1,0 +1,5 @@
+# Credentials and local configuration
+.env*
+
+# Build output
+/build/
