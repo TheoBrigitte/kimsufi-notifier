@@ -14,7 +14,9 @@ import (
 // client builds requests one at a time, and sends them with a separate HTTP client.
 //
 // The methods below hide those of ovh.Client. Use only these to send requests.
-// This type can go once go-ovh has the fix: https://github.com/ovh/go-ovh/pull/98
+//
+// TODO: remove this type and use ovh.Client directly once this go-ovh fix is released:
+// https://github.com/ovh/go-ovh/pull/98
 type client struct {
 	*ovh.Client
 
