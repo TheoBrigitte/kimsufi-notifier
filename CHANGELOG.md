@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - Add plan GetName, GetCPU, and GetNameAndCPU methods
 - Add `--log-format` flag
+- Add the `WithHTTPClient` option to set the HTTP client of `NewService` and `NewMultiService`.
 
 ### Changed
 
@@ -26,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   - Store JSON encoded byte slice in cache, to not cache pointer address and avoid cache entries sharing between different requests
   - Replace reflect with generics
 - Add missing "united-states" to us Region
+- Keep concurrent requests on one `Service` free of data races.
 
 ## [1.3.0] - 2025-10-26
 
