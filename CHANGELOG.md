@@ -20,7 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - Use plan product to cut generic part in addon with AddonGenericName
 - Upgrade to Go 1.27
-- Rename the `Other` region to `Other / Canada` and change its icon.
+- Rename the `Other` region to `Canada & others` and change its icon.
 
 ### Fixed
 

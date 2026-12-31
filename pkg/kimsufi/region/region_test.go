@@ -24,11 +24,11 @@ func TestGetRegionFromCountry(t *testing.T) {
 		},
 		{
 			country:  "AU",
-			expected: strPtr("Other / Canada"),
+			expected: strPtr("Canada & others"),
 		},
 		{
 			country:  "WS",
-			expected: strPtr("Other / Canada"),
+			expected: strPtr("Canada & others"),
 		},
 		{
 			country:  "US",
@@ -67,7 +67,7 @@ func TestGetRegionFromEndpoint(t *testing.T) {
 		},
 		{
 			endpoint: "ovh-ca",
-			expected: strPtr("Other / Canada"),
+			expected: strPtr("Canada & others"),
 		},
 		{
 			endpoint: "ovh-us",

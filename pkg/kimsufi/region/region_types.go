@@ -87,8 +87,8 @@ var AllowedRegions = Regions{
 		},
 	},
 	{
-		DisplayName: "Other / Canada",
-		Icon:        "🇨🇦",
+		DisplayName: "Canada & others",
+		Icon:        "🌐",
 		Region:      "canada",
 		Endpoint:    "ovh-ca",
 		Countries: []Country{
