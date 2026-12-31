@@ -5,6 +5,7 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/TheoBrigitte/kimsufi-notifier/cmd/auth"
 	"github.com/TheoBrigitte/kimsufi-notifier/cmd/check"
 	"github.com/TheoBrigitte/kimsufi-notifier/cmd/flag"
 	"github.com/TheoBrigitte/kimsufi-notifier/cmd/list"
@@ -31,6 +32,7 @@ func init() {
 	rootCmd.AddCommand(order.Cmd)
 	rootCmd.AddCommand(list.Cmd)
 	rootCmd.AddCommand(version.Cmd)
+	rootCmd.AddCommand(auth.Cmd)
 }
 
 // Execute is the main entry point for the CLI

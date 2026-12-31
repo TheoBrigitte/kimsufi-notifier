@@ -21,3 +21,14 @@ func (c Catalog) GetProduct(productName string) *Product {
 
 	return nil
 }
+
+// FindPlansByProduct returns all the plans with the given product name.
+func (c Catalog) FindPlansByProduct(productName string) (plans []Plan) {
+	for _, plan := range c.Plans {
+		if plan.Product == productName {
+			plans = append(plans, plan)
+		}
+	}
+
+	return plans
+}
