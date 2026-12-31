@@ -28,7 +28,7 @@ jobs:
     - name: Run golangci-lint linter
       uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
       with:
-        version: v2.13.2
+        version: v2.15.0
 
     - name: Prepare go.list for nancy
       run: go list -json -deps ./... > go.list
@@ -49,6 +49,7 @@ jobs:
     - name: Install cross-compilers for aarch64 # Only run on release
       if: github.ref_type == 'tag'
       run: |
+        sudo apt-get update
         sudo apt-get install -y \
           gcc-aarch64-linux-gnu=4:13.2.0-7ubuntu1 \
           g++-aarch64-linux-gnu=4:13.2.0-7ubuntu1
