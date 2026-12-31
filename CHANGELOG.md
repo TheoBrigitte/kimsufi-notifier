@@ -12,12 +12,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Add plan GetName, GetCPU, and GetNameAndCPU methods
 - Add `--log-format` flag
 - Add auth command to manually verify OVH credentials
+- Add a display name to every country and an icon to the Asia, Quebec and World countries.
 - Add the `WithHTTPClient` option to set the HTTP client of `NewService` and `NewMultiService`.
 
 ### Changed
 
 - Use plan product to cut generic part in addon with AddonGenericName
 - Upgrade to Go 1.27
+- Rename the `Other` region to `Other / Canada` and change its icon.
 
 ### Fixed
 
