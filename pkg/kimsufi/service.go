@@ -27,7 +27,7 @@ type MultiService map[string]Service
 // with optional caching and logging.
 type Service struct {
 	cache  *cache.Cache
-	client *ovh.Client
+	client *client
 	logger *Logger
 
 	// httpClient is the HTTP client given by WithHTTPClient, or nil.
@@ -73,16 +73,15 @@ func NewService(endpoint string, logger *log.Logger, c *cache.Cache, opts ...Opt
 		return nil, fmt.Errorf("invalid endpoint %s", endpoint)
 	}
 
-	client, err := ovh.NewClient(e, "none", "none", "none")
-	if err != nil {
-		return nil, err
-	}
-
 	var o options
 	for _, opt := range opts {
 		opt(&o)
 	}
-	setHTTPClient(client, o.httpClient)
+
+	client, err := newClient(e, "none", "none", "none", o.httpClient)
+	if err != nil {
+		return nil, err
+	}
 
 	s := &Service{
 		cache:  c,
@@ -180,12 +179,10 @@ func (s *Service) GetCurrentCredential() (*kimsufiauthentication.CurrentCredenti
 // WithAuth returns a new authenticated Service with the given credentials.
 // It uses the HTTP client given by WithHTTPClient, if any.
 func (s *Service) WithAuth(appKey, appSecret, consumerKey string) (*Service, error) {
-	authClient, err := ovh.NewClient(s.client.Endpoint(), appKey, appSecret, consumerKey)
+	authClient, err := newClient(s.client.Endpoint(), appKey, appSecret, consumerKey, s.httpClient)
 	if err != nil {
 		return nil, err
 	}
-
-	setHTTPClient(authClient, s.httpClient)
 
 	newService := &Service{
 		cache:  s.cache,

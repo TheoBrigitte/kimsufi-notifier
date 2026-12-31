@@ -5,17 +5,21 @@ import (
 	"net/http"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 )
 
 // recorder is an HTTP transport that answers every request without network access.
 type recorder struct {
+	mu       sync.Mutex
 	requests []*http.Request
 }
 
 func (r *recorder) RoundTrip(req *http.Request) (*http.Response, error) {
+	r.mu.Lock()
 	r.requests = append(r.requests, req)
+	r.mu.Unlock()
 
 	body := "{}"
 	if strings.HasSuffix(req.URL.Path, "/auth/time") {

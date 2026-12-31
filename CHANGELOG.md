@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   - Store JSON encoded byte slice in cache, to not cache pointer address and avoid cache entries sharing between different requests
   - Replace reflect with generics
 - Add missing "united-states" to us Region
+- Keep concurrent requests on one `Service` free of data races.
 
 ## [1.3.0] - 2025-10-26
 
