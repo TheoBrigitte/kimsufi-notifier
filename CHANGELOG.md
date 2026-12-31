@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Add `--log-format` flag
 - Add auth command to manually verify OVH credentials
 - Add a display name to every country and an icon to the Asia, Quebec and World countries.
+- Add FindPlansByProduct method to list the catalog plans of a product.
 - Add the `WithHTTPClient` option to set the HTTP client of `NewService` and `NewMultiService`.
 
 ### Changed
