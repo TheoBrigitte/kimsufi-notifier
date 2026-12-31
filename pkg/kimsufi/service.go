@@ -29,15 +29,20 @@ type Service struct {
 	cache  *cache.Cache
 	client *ovh.Client
 	logger *Logger
+
+	// httpClient is the HTTP client given by WithHTTPClient, or nil.
+	// It is never used for requests, only copied into OVH clients.
+	httpClient *http.Client
 }
 
 // NewMultiService creates a new MultiService
 // with a Service for each OVH endpoint.
-func NewMultiService(l *log.Logger, c *cache.Cache) (MultiService, error) {
+// opts apply to every Service.
+func NewMultiService(l *log.Logger, c *cache.Cache, opts ...Option) (MultiService, error) {
 	m := make(MultiService, 0)
 
 	for _, endpoint := range GetOVHEndpoints() {
-		s, err := NewService(endpoint, l, c)
+		s, err := NewService(endpoint, l, c, opts...)
 		if err != nil {
 			log.Errorf("failed to create OVH client for %s: %v", endpoint, err)
 			return nil, err
@@ -62,7 +67,7 @@ func (m MultiService) Endpoint(endpoint string) *Service {
 // NewService creates a new Service for the given endpoint.
 // logger is optional, if nil a no-op logger will be used.
 // c is optional, if nil no caching will be used.
-func NewService(endpoint string, logger *log.Logger, c *cache.Cache) (*Service, error) {
+func NewService(endpoint string, logger *log.Logger, c *cache.Cache, opts ...Option) (*Service, error) {
 	e, found := ovh.Endpoints[endpoint]
 	if !found {
 		return nil, fmt.Errorf("invalid endpoint %s", endpoint)
@@ -73,10 +78,18 @@ func NewService(endpoint string, logger *log.Logger, c *cache.Cache) (*Service, 
 		return nil, err
 	}
 
+	var o options
+	for _, opt := range opts {
+		opt(&o)
+	}
+	setHTTPClient(client, o.httpClient)
+
 	s := &Service{
 		cache:  c,
 		client: client,
 		logger: NewRequestLogger(logger),
+
+		httpClient: o.httpClient,
 	}
 
 	client.Logger = s.logger
@@ -165,16 +178,21 @@ func (s *Service) GetCurrentCredential() (*kimsufiauthentication.CurrentCredenti
 }
 
 // WithAuth returns a new authenticated Service with the given credentials.
+// It uses the HTTP client given by WithHTTPClient, if any.
 func (s *Service) WithAuth(appKey, appSecret, consumerKey string) (*Service, error) {
 	authClient, err := ovh.NewClient(s.client.Endpoint(), appKey, appSecret, consumerKey)
 	if err != nil {
 		return nil, err
 	}
 
+	setHTTPClient(authClient, s.httpClient)
+
 	newService := &Service{
 		cache:  s.cache,
 		logger: s.logger,
 		client: authClient,
+
+		httpClient: s.httpClient,
 	}
 
 	return newService, nil

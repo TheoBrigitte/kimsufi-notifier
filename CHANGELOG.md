@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - Add plan GetName, GetCPU, and GetNameAndCPU methods
 - Add `--log-format` flag
+- Add the `WithHTTPClient` option to set the HTTP client of `NewService` and `NewMultiService`.
 
 ### Changed
 
