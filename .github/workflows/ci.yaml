@@ -49,6 +49,7 @@ jobs:
     - name: Install cross-compilers for aarch64 # Only run on release
       if: github.ref_type == 'tag'
       run: |
+        sudo apt-get update
         sudo apt-get install -y \
           gcc-aarch64-linux-gnu=4:13.2.0-7ubuntu1 \
           g++-aarch64-linux-gnu=4:13.2.0-7ubuntu1
